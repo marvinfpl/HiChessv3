@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HiChess - Test Console</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.7.2/dist/chessground.min.css">
+  <style>
+    #console { background: #1a1410; color: #e8d5b0; padding: 20px; font-family: monospace; font-size: 12px; max-height: 300px; overflow-y: auto; border: 1px solid #2a2420; }
+    .error { color: #ef4444; }
+    .success { color: #22c55e; }
+  </style>
+</head>
+<body>
+  <div id="console"></div>
+
+  <script>
+    const consoleEl = document.getElementById('console');
+    const originalLog = console.log;
+    const originalError = console.error;
+
+    console.log = function(...args) {
+      const msg = args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ');
+      consoleEl.innerHTML += `<div class="success">✓ ${msg}</div>`;
+      originalLog(...args);
+    };
+
+    console.error = function(...args) {
+      const msg = args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ');
+      consoleEl.innerHTML += `<div class="error">✗ ${msg}</div>`;
+      originalError(...args);
+    };
+
+    window.addEventListener('error', (e) => {
+      console.error(`Error: ${e.filename}:${e.lineno} - ${e.message}`);
+    });
+
+    console.log('Test console initialized');
+  </script>
+
+  <script src="https://unpkg.com/chess.js@1.0.0-beta.8/dist/chess.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chessground@9.7.2/dist/chessground.min.js"></script>
+  <script src="js/chess.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/play.js"></script>
+  <script src="js/pages/account.js"></script>
+
+  <script>
+    console.log('Chess.js loaded: ' + (typeof Chess !== 'undefined' ? 'YES' : 'NO'));
+    console.log('Chessground loaded: ' + (typeof Chessground !== 'undefined' ? 'YES' : 'NO'));
+    console.log('App initialized: ' + (typeof app !== 'undefined' ? 'YES' : 'NO'));
+    console.log('ChessGame loaded: ' + (typeof ChessGame !== 'undefined' ? 'YES' : 'NO'));
+  </script>
+</body>
+</html>
