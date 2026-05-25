@@ -1,0 +1,509 @@
+/* ========== HOME PAGE ========== */
+.page-content {
+  max-width: 448px;
+  margin: 0 auto;
+}
+
+.welcome-section {
+  margin-bottom: 32px;
+}
+
+.welcome-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.player-name {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+
+.player-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.emoji {
+  font-size: 20px;
+}
+
+.stat-value {
+  font-weight: 600;
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--color-text);
+}
+
+.stat-value.primary {
+  color: var(--color-primary);
+}
+
+.stat-label {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.stat-change {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+}
+
+.stat-change.positive {
+  color: #22c55e;
+}
+
+.stat-change.negative {
+  color: #ef4444;
+}
+
+.divider {
+  width: 1px;
+  height: 16px;
+  background-color: var(--color-border);
+}
+
+.play-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 16px;
+  border-radius: 12px;
+  background-color: var(--color-primary);
+  color: var(--color-primary-fg);
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 100ms ease;
+  box-shadow: 0 10px 24px rgba(201, 168, 76, 0.2);
+}
+
+.play-button:hover {
+  opacity: 0.9;
+}
+
+.play-button:active {
+  transform: scale(0.95);
+}
+
+.btn-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ========== STATS GRID ========== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.stat-card-value {
+  font-size: 24px;
+  font-weight: 600;
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--color-primary);
+}
+
+.stat-card-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+}
+
+/* ========== RECENT GAMES ========== */
+.section-title {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.recent-games {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.game-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  transition: border-color 200ms ease;
+  cursor: pointer;
+}
+
+.game-item:hover {
+  border-color: rgba(201, 168, 76, 0.3);
+}
+
+.game-result {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: "IBM Plex Mono", monospace;
+  flex-shrink: 0;
+}
+
+.game-item.win .game-result {
+  background-color: rgba(16, 185, 129, 0.2);
+  color: #22c55e;
+}
+
+.game-item.loss .game-result {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.game-opponent {
+  flex: 0 0 auto;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.game-opening {
+  flex: 1;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.game-elo {
+  font-size: 12px;
+  font-weight: 600;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.game-elo.positive {
+  color: #22c55e;
+}
+
+.game-elo.negative {
+  color: #ef4444;
+}
+
+/* ========== PLAY PAGE ========== */
+.play-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 100%;
+  width: 100%;
+}
+
+.board-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: clamp(320px, 60vmin, 600px);
+  padding: 12px 16px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.player-info.black-player {
+  order: 1;
+}
+
+.player-info.white-player {
+  order: 3;
+}
+
+.player-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.player-details {
+  flex: 1;
+}
+
+.player-name-small {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.player-elo {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-family: "IBM Plex Mono", monospace;
+  margin-top: 2px;
+}
+
+.player-time {
+  font-size: 12px;
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--color-text-muted);
+  padding: 4px 8px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+.player-time.active {
+  background-color: var(--color-primary);
+  color: var(--color-primary-fg);
+  font-weight: 700;
+}
+
+/* ========== CHESSGROUND BOARD ========== */
+#cg-board {
+  width: 100%;
+  height: 100%;
+}
+
+.cg-board-wrapper {
+  order: 2;
+  width: clamp(320px, 60vmin, 600px);
+  height: clamp(320px, 60vmin, 600px);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  background-color: var(--color-light-square);
+}
+
+.cg-board {
+  background-color: var(--color-light-square);
+}
+
+.cg-square {
+  background-color: var(--color-light-square);
+}
+
+.cg-square.dark {
+  background-color: var(--color-dark-square);
+}
+
+.cg-square.selected {
+  background-color: var(--color-selected) !important;
+}
+
+.cg-square.last-move {
+  background-color: rgba(240, 217, 138, 0.5);
+}
+
+.cg-square.last-move.dark {
+  background-color: rgba(200, 168, 76, 0.5);
+}
+
+/* ========== CONTROL PANEL ========== */
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  width: 220px;
+  height: clamp(360px, 60vw, 640px);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.panel-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-text-muted);
+}
+
+.move-counter {
+  font-size: 12px;
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--color-primary);
+}
+
+.moves-list {
+  flex: 1;
+  overflow-y: auto;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+}
+
+.move-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 8px;
+  margin: 0 4px;
+  border-radius: 4px;
+  transition: background-color 150ms ease;
+}
+
+.move-row:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.move-number {
+  width: 28px;
+  text-align: right;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.move-notation {
+  flex: 1;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 150ms ease;
+  color: var(--color-text-muted);
+}
+
+.move-notation.played {
+  color: var(--color-text);
+}
+
+.move-notation.active {
+  background-color: var(--color-primary);
+  color: var(--color-primary-fg);
+  font-weight: 600;
+}
+
+.panel-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.control-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.control-buttons .btn-icon-small {
+  flex: 1;
+}
+
+.control-buttons .btn-secondary,
+.control-buttons .btn-resign {
+  flex: 1;
+}
+
+/* ========== ACCOUNT PAGE ========== */
+.account-content {
+  max-width: 448px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.account-header {
+  margin-bottom: 32px;
+}
+
+.account-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  margin: 0 auto 16px;
+}
+
+.account-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.account-meta {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.account-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 32px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.info-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info-value {
+  font-size: 13px;
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--color-text);
+}

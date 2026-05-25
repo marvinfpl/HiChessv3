@@ -1,74 +1,136 @@
-# HiChess - Structure du Projet
+# 🎮 HiChess - Minimalist Chess App
 
-## Architecture
+Application d'échecs minimaliste construite avec **Express** + **Chessground** + **Chess.js**
 
-Le projet a été restructuré avec une séparation claire des pages et des ressources.
+## 🚀 Démarrage Rapide
 
-### Structure des fichiers
+### Prérequis
+- Node.js 14+ ([installer](https://nodejs.org))
+
+### Installation & Lancement
+
+```bash
+# Installer les dépendances
+npm install
+
+# Démarrer le serveur
+npm start
+
+# Ou utiliser le script
+./start.sh
+```
+
+Accédez à: **http://localhost:3000**
+
+## 🎮 Fonctionnalités
+
+### 🏠 Home
+- Statistiques du joueur
+- Historique des parties
+- Streak et Elo
+
+### ♟️ Play
+- Échiquier interactif **Chessground**
+- Drag & drop des pièces
+- Navigation dans l'historique des coups
+- Flip du plateau
+- Liste des mouvements
+
+### 👤 Account
+- Profil utilisateur
+- Informations personnelles
+
+## 📁 Structure
 
 ```
 HiChessV3/
-├── index.html              # Page principale (charge les pages dynamiquement)
-├── pages/                  # Pages HTML séparées
-│   ├── home.html           # Page d'accueil
-│   ├── play.html           # Page de jeu avec Chessground
-│   └── account.html        # Page compte utilisateur
-├── css/                    # Feuilles de style
-│   ├── main.css            # Styles généraux et navigation
-│   └── pages.css           # Styles spécifiques aux pages
-├── js/                     # Scripts JavaScript
-│   ├── app.js              # Logique principale de l'app
-│   ├── chess.js            # Intégration Chessground + Chess.js
-│   └── pages/              # Scripts par page
-│       ├── home.js
-│       ├── play.js
-│       └── account.js
-└── Designs/                # Fichiers de design
+├── server.js              # Serveur Express
+├── package.json           # Dépendances npm
+├── public/                # Fichiers statiques
+│   ├── css/               # Feuilles de style
+│   └── js/                # JavaScript frontend
+├── views/                 # Templates EJS
+├── pages/                 # HTML des pages
+└── README.md              # Cette documentation
 ```
 
-## Technologies intégrées
+## 🛠️ Commandes
 
-### Chessground
-- **CDN**: `https://cdn.jsdelivr.net/npm/chessground@9.7.2/dist/chessground.min.css`
-- **JS**: `https://cdn.jsdelivr.net/npm/chessground@9.7.2/dist/chessground.min.js`
-- Échiquier interactif avec drag-and-drop
+```bash
+npm start          # Démarrer le serveur
+npm run dev        # Mode développement (rechargement auto)
+./start.sh         # Script de démarrage rapide
+./manage-server.sh # Gestionnaire de serveur (status/start/stop/restart)
+```
 
-### Chess.js
-- **CDN**: `https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js`
-- Moteur d'échecs pour valider les mouvements et gérer le jeu
+## 🔌 API Endpoints
 
-## Fonctionnalités
+| Route | Description |
+|-------|-------------|
+| `GET /` | App principale |
+| `GET /api/pages/home` | JSON page home |
+| `GET /api/pages/play` | JSON page play |
+| `GET /api/pages/account` | JSON page account |
 
-### Page Home
-- Bienvenue du joueur
-- Statistiques du joueur (streak, Elo, etc.)
-- Grille de statistiques (parties, taux de victoire, etc.)
-- Historique des parties récentes
+## 📝 Configuration
 
-### Page Play
-- Échiquier Chessground interactif
-- Informations des joueurs (avatar, Elo, temps)
-- Panneau de contrôle avec liste des coups
-- Boutons de navigation (première/précédent/suivant/dernière moves)
-- Boutons Flip et Resign
+### Changer le Port
 
-### Page Account
-- Avatar du joueur
-- Informations personnelles
-- Statistiques utilisateur
-- Bouton Edit Profile
+```bash
+PORT=8080 npm start
+```
 
-## Navigation
+## 🐛 Debugging
 
-- Navigation côté gauche avec icônes
-- Changement de page dynamique
-- Indicateur de page active
-- Statut du jeu affiché dans l'en-tête
+```bash
+# Voir les logs en temps réel
+npm start
 
-## Chessground Features
+# Voir les logs sauvegardés
+tail -f /tmp/hichess.log
+```
 
-- Visualisation de l'échiquier avec les coordonnées
-- Highlight des coups derniers
-- Validation des mouvements avec Chess.js
-- Navigation dans l'historique des coups
-- Flip de l'échiquier (perspective noir/blanc)
+## 🛑 Arrêter le Serveur
+
+```bash
+# Ctrl + C dans le terminal
+# Ou
+pkill node
+```
+
+## 📦 Dépendances
+
+- **Express** 4.18.2 - Framework web
+- **EJS** 3.1.9 - Template engine
+- **Chessground** 9.7.2 - Échiquier interactif (CDN)
+- **Chess.js** 1.0.0-beta.8 - Moteur d'échecs (CDN)
+
+## 📚 Technologies
+
+- **Frontend**: HTML5, CSS3, JavaScript vanilla
+- **Backend**: Node.js, Express
+- **Rendering**: EJS templates
+- **Chess Engine**: Chess.js
+- **UI Board**: Chessground
+
+## ✨ Features Implémentés
+
+✅ Rendu serveur avec EJS
+✅ API JSON pour les pages
+✅ Échiquier interactif Chessground
+✅ Validation des coups avec Chess.js
+✅ Navigation dynamique sans rechargement
+✅ Design responsive minimaliste
+✅ Gestion des erreurs 404/500
+
+## 🎯 Version
+
+1.0.0
+
+## 📄 Licence
+
+ISC
+
+---
+
+**Développé avec ♥️ pour les amateurs d'échecs**
